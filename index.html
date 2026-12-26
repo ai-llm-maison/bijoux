@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aillm Maison — Joaillerie · Bijoux d'atelier en petites séries</title>
+  <meta name="description" content="Aillm Maison, joaillerie française : bagues, colliers, boucles et bracelets en or 18 carats, pierres fines et perles de culture. Petites séries, gravure offerte.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Jost:ital,wght@0,300;0,400;0,500;1,300&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230B2A21'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='28' fill='%23C9A45C' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+  <a class="skip" href="#app">Aller au contenu</a>
+
+  <div class="demo-band" id="demoBand">
+    <span>Site vitrine de démonstration — comptes, panier et paiement simulés (aucun débit réel)</span>
+    <button type="button" class="demo-band-x" aria-label="Masquer le bandeau" onclick="this.parentElement.remove()">×</button>
+  </div>
+
+  <header class="site-head" id="siteHead">
+    <div class="head-in">
+      <a class="brand" href="#/" aria-label="Aillm Maison — accueil">
+        <span class="brand-mark">AILLM&nbsp;MAISON</span>
+        <span class="brand-sub">Joaillerie</span>
+      </a>
+      <nav class="nav" aria-label="Navigation principale">
+        <a href="#/collection" data-nav="collection">Collections</a>
+        <a href="#/atelier" data-nav="atelier">L'atelier</a>
+        <a href="#/compte" data-nav="compte" id="navAccount">Compte</a>
+        <a href="#/admin" data-nav="admin" id="navAdmin" hidden>Admin</a>
+      </nav>
+      <div class="head-tools">
+        <a class="cart-link" href="#/panier" aria-label="Voir le panier">
+          <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a1.6 1.6 0 0 1-1.6 1.4H7.8a1.6 1.6 0 0 1-1.6-1.4L5 8Z"/><path d="M9 8V6.6a3 3 0 0 1 6 0V8"/></svg>
+          <span class="cart-badge" id="cartBadge" hidden>0</span>
+        </a>
+      </div>
+    </div>
+    <div class="gold-thread" aria-hidden="true"></div>
+  </header>
+
+  <main id="app" tabindex="-1"></main>
+
+  <footer class="site-foot">
+    <div class="foot-in">
+      <div class="foot-brand">
+        <div class="brand-mark">AILLM&nbsp;MAISON</div>
+        <p class="foot-tag">Bijoux d'atelier, dessinés et assemblés en France, en petites séries numérotées.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Collections</h4>
+        <a href="#/collection/bagues">Bagues</a>
+        <a href="#/collection/colliers">Colliers</a>
+        <a href="#/collection/boucles">Boucles d'oreilles</a>
+        <a href="#/collection/bracelets">Bracelets</a>
+        <a href="#/collection/parures">Parures</a>
+      </div>
+      <div class="foot-col">
+        <h4>La maison</h4>
+        <a href="#/atelier">L'atelier</a>
+        <a href="#/compte">Mon compte</a>
+        <a href="#/panier">Mon panier</a>
+        <a href="#/infos">Livraison &amp; entretien</a>
+      </div>
+      <div class="foot-col">
+        <h4>Informations</h4>
+        <span>Or 18 carats tracé</span>
+        <span>Gravure offerte</span>
+        <span>Livraison assurée</span>
+        <span>Retours 14 jours</span>
+      </div>
+    </div>
+    <div class="foot-legal">
+      <span>© <span id="year"></span> Aillm Maison — Joaillerie (EI). Démonstration technique : aucun paiement réel n'est encaissé.</span>
+      <a href="#/infos">Mentions &amp; informations</a>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div id="modal" class="modal" hidden></div>
+
+  <script src="js/catalog.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
