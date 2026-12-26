@@ -465,11 +465,39 @@
     return h;
   }
 
+  /* ---------------- PayPal réel (activé seulement si js/paypal-config.js donne un clientId) ---------------- */
+  function paypalClientId() {
+    var c = window.CAVERNE_PAYPAL || {};
+    return String(c.clientId || '').trim();
+  }
+  function paypalButtonsReady() {
+    return !!(window.paypal && window.paypal.Buttons);
+  }
+  function loadPaypalSdk(done) {
+    var id = paypalClientId();
+    if (!id) { done(false); return; }
+    if (paypalButtonsReady()) { done(true); return; }
+    var tries = 0, timer = setInterval(function () {
+      tries += 1;
+      if (paypalButtonsReady()) { clearInterval(timer); done(true); }
+      else if (tries > 120) { clearInterval(timer); done(false); }
+    }, 100);
+    if (document.getElementById('paypal-sdk')) return;
+    var s = document.createElement('script');
+    s.id = 'paypal-sdk';
+    s.src = 'https://www.paypal.com/sdk/js?client-id=' + encodeURIComponent(id) +
+            '&currency=EUR&intent=capture&components=buttons&locale=fr_FR';
+    s.onerror = function () { clearInterval(timer); done(false); };
+    document.head.appendChild(s);
+  }
+
   function viewCheckout() {
     var lines = cartLines();
     if (!lines.length) return '<section class="section"><div class="wrap"><div class="empty"><span class="ital">Votre panier est vide</span><a href="#/collection" style="border-bottom:1px solid var(--or-fonce)">Parcourir la collection</a></div></div></section>';
     var user = currentUser();
     var t = totals(lines);
+    var ppLive = !!paypalClientId();
+    if (ppLive) state.payMethod = 'paypal';
     var h = '<section class="section" style="padding-top:2.4rem"><div class="wrap">' +
       '<p class="eyebrow">Commande</p><h1 class="h-display" style="margin-bottom:1.8rem">Finaliser <em>la commande</em></h1>';
     if (!user) {
@@ -492,8 +520,8 @@
       '<h2>Paiement</h2>' +
       '<p class="sub">Choisissez votre moyen de paiement.</p>' +
       '<div class="pay-options" role="radiogroup" aria-label="Moyen de paiement">' +
-        '<label class="pay-opt' + (state.payMethod === 'cb' ? ' on' : '') + '" data-pay-opt="cb"><input type="radio" name="payMethod" value="cb"' + (state.payMethod === 'cb' ? ' checked' : '') + '><span><strong>Carte bancaire</strong><small>Visa, Mastercard, CB — paiement sécurisé</small></span><span class="logos"><span class="pay-logo cb">CB</span><span class="pay-logo" style="background:#111; color:#fff">VISA</span><span class="pay-logo" style="background:#EB001B; color:#fff">MC</span></span></label>' +
-        '<label class="pay-opt' + (state.payMethod === 'paypal' ? ' on' : '') + '" data-pay-opt="paypal"><input type="radio" name="payMethod" value="paypal"' + (state.payMethod === 'paypal' ? ' checked' : '') + '><span><strong>PayPal</strong><small>Payez avec votre compte PayPal en deux clics</small></span><span class="logos"><span class="pay-logo pp">PayPal</span></span></label>' +
+        (ppLive ? '' : '<label class="pay-opt' + (state.payMethod === 'cb' ? ' on' : '') + '" data-pay-opt="cb"><input type="radio" name="payMethod" value="cb"' + (state.payMethod === 'cb' ? ' checked' : '') + '><span><strong>Carte bancaire</strong><small>Visa, Mastercard, CB — paiement sécurisé</small></span><span class="logos"><span class="pay-logo cb">CB</span><span class="pay-logo" style="background:#111; color:#fff">VISA</span><span class="pay-logo" style="background:#EB001B; color:#fff">MC</span></span></label>') +
+        '<label class="pay-opt' + (state.payMethod === 'paypal' ? ' on' : '') + '" data-pay-opt="paypal"><input type="radio" name="payMethod" value="paypal"' + (state.payMethod === 'paypal' ? ' checked' : '') + '><span><strong>PayPal</strong><small>' + (ppLive ? 'Carte bancaire ou compte PayPal — paiement sécurisé' : 'Payez avec votre compte PayPal en deux clics') + '</small></span><span class="logos"><span class="pay-logo pp">PayPal</span></span></label>' +
       '</div>' +
       '<div id="cbForm" class="pay-form"' + (state.payMethod === 'cb' ? '' : ' hidden') + '>' +
         '<div class="field"><label for="ccName">Nom sur la carte</label><input id="ccName" autocomplete="cc-name" value="' + esc(user.name) + '"></div>' +
@@ -504,10 +532,14 @@
         '<p class="err" id="cardErr" hidden></p>' +
       '</div>' +
       '<div id="paypalBox" class="pay-form"' + (state.payMethod === 'paypal' ? '' : ' hidden') + '>' +
-        '<p class="hint" style="margin-top:0">Vous serez redirigé vers PayPal pour valider le paiement (simulation dans cette démo).</p>' +
+        (ppLive
+          ? '<div id="paypalButtons"></div><p class="hint" style="margin-top:.6rem">Paiement traité par PayPal : vous validez dans la fenêtre PayPal, puis vous revenez ici.</p>'
+          : '<p class="hint" style="margin-top:0">Vous serez redirigé vers PayPal pour valider le paiement (simulation dans cette démo).</p>') +
       '</div>' +
-      '<button type="submit" class="btn btn--block" id="payBtn">Payer ' + money2(t.total) + '</button>' +
-      '<p class="note" style="font-size:.78rem; color:var(--texte-2); margin-top:.8rem">En validant, vous acceptez nos conditions de vente de démonstration. Aucun paiement réel n\'est débité.</p>' +
+      (ppLive ? '' : '<button type="submit" class="btn btn--block" id="payBtn">Payer ' + money2(t.total) + '</button>') +
+      '<p class="note" style="font-size:.78rem; color:var(--texte-2); margin-top:.8rem">' + (ppLive
+        ? 'Paiement sécurisé par PayPal. En validant, vous acceptez nos conditions de vente.'
+        : 'En validant, vous acceptez nos conditions de vente de démonstration. Aucun paiement réel n\'est débité.') + '</p>' +
     '</div></form>' +
     '<aside class="summary"><h3>Votre commande</h3>' +
       lines.map(function (l) { return '<div class="sum-row"><span>' + esc(l.name) + ' × ' + l.qty + '</span><span>' + money2(l.line) + '</span></div>'; }).join('') +
@@ -552,7 +584,7 @@
   function paymentLabel(p) {
     if (!p) return '—';
     if (p.method === 'cb') return 'Carte bancaire' + (p.last4 ? ' •••• ' + p.last4 : '') + ' (démo)';
-    if (p.method === 'paypal') return 'PayPal (démo)';
+    if (p.method === 'paypal') return p.paypalId ? 'PayPal' : 'PayPal (démo)';
     return '—';
   }
 
@@ -974,6 +1006,61 @@
           var e1 = document.getElementById('cardErr');
           if (e1) { e1.textContent = msg; e1.hidden = false; e1.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
           else toast(msg);
+        }
+        /* PayPal réel : boutons officiels (uniquement si js/paypal-config.js fournit un clientId) */
+        if (paypalClientId()) {
+          var ppHost = document.getElementById('paypalButtons');
+          if (ppHost) {
+            loadPaypalSdk(function (ok) {
+              if (!ok) {
+                ppHost.innerHTML = '<p class="err">PayPal est momentanément indisponible. Réessayez dans un instant.</p>';
+                return;
+              }
+              ppHost.innerHTML = '';
+              window.paypal.Buttons({
+                style: { shape: 'rect', color: 'gold', layout: 'vertical', label: 'paypal', height: 46 },
+                createOrder: function (data, actions) {
+                  var errEl = document.getElementById('cardErr'); if (errEl) errEl.hidden = true;
+                  var name = document.getElementById('ckName').value.trim();
+                  var email = document.getElementById('ckEmail').value.trim();
+                  var addr = document.getElementById('ckAddr').value.trim();
+                  var zip = document.getElementById('ckZip').value.trim();
+                  var city = document.getElementById('ckCity').value.trim();
+                  if (name.length < 2 || !/^\S+@\S+\.\S+$/.test(email) || !addr || !zip || !city) {
+                    showFormError('Merci de compléter vos coordonnées avant le paiement PayPal.');
+                    return Promise.reject(new Error('coordonnées incomplètes'));
+                  }
+                  var tt = totals(cartLines());
+                  return actions.order.create({
+                    purchase_units: [{
+                      description: 'La Caverne de Micka',
+                      amount: { value: tt.total.toFixed(2), currency_code: 'EUR' }
+                    }]
+                  });
+                },
+                onApprove: function (data, actions) {
+                  return actions.order.capture().then(function (details) {
+                    var payment = { method: 'paypal', label: 'PayPal', paypalId: (details && details.id) || data.orderID || '' };
+                    var order = createOrder(payment);
+                    if (!order) return;
+                    order.address = document.getElementById('ckAddr').value.trim() + ', ' +
+                      document.getElementById('ckZip').value.trim() + ' ' +
+                      document.getElementById('ckCity').value.trim() + ', ' +
+                      document.getElementById('ckCountry').value +
+                      (document.getElementById('ckPhone').value.trim() ? ' · ' + document.getElementById('ckPhone').value.trim() : '');
+                    var orders = getOrders();
+                    for (var i = 0; i < orders.length; i++) if (orders[i].id === order.id) orders[i].address = order.address;
+                    saveOrders(orders);
+                    toast('Paiement reçu — commande ' + order.number);
+                    go('merci/' + encodeURIComponent(order.number));
+                  });
+                },
+                onError: function (err) {
+                  showFormError('PayPal n\'a pas pu finaliser le paiement : ' + ((err && err.message) ? err.message : 'réessayez.'));
+                }
+              }).render('#paypalButtons');
+            });
+          }
         }
       }
     }
