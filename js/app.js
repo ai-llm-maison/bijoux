@@ -1,5 +1,5 @@
 /* ============================================================
-   Aillm Maison — Joaillerie
+   La Caverne de Micka — Bijoux en acier inoxydable
    Application frontale (vanilla JS). Données : localStorage.
    Paiement : simulation (aucun débit réel).
    ============================================================ */
@@ -7,16 +7,16 @@
   'use strict';
 
   var K = {
-    catalog: 'aillm_bijoux_catalog_v1',
-    users: 'aillm_bijoux_users_v1',
-    session: 'aillm_bijoux_session_v1',
-    orders: 'aillm_bijoux_orders_v1',
-    cart: 'aillm_bijoux_cart_v1'
+    catalog: 'caverne_catalog_v1',
+    users: 'caverne_users_v1',
+    session: 'caverne_session_v1',
+    orders: 'caverne_orders_v1',
+    cart: 'caverne_cart_v1'
   };
-  var ADMIN_EMAIL = 'admin@aillm-maison.fr';
-  var ADMIN_DEFAULT_PASSWORD = 'Aillm-Maison-2026';
-  var SHIPPING_FLAT = 9.9;
-  var FREE_SHIPPING_FROM = 490;
+  var ADMIN_EMAIL = 'admin@caverne-micka.fr';
+  var ADMIN_DEFAULT_PASSWORD = 'Caverne-Micka-2026';
+  var SHIPPING_FLAT = 4.9;
+  var FREE_SHIPPING_FROM = 59;
 
   var app = document.getElementById('app');
   var state = { collFilter: { cat: '', q: '', sort: 'sel' }, adminTab: 'bijoux', next: null, payMethod: 'cb', qty: 1 };
@@ -112,7 +112,7 @@
   function ensureAdmin() {
     var users = getUsers();
     if (users.some(function (x) { return x.role === 'admin'; })) return Promise.resolve();
-    var salt = 'aillm-admin-' + Math.random().toString(36).slice(2, 10);
+    var salt = 'caverne-admin-' + Math.random().toString(36).slice(2, 10);
     return sha256Hex(salt + ADMIN_DEFAULT_PASSWORD).then(function (hash) {
       users.push({ id: uid('u'), name: 'Administration', email: ADMIN_EMAIL, role: 'admin', salt: salt, hash: hash, createdAt: new Date().toISOString() });
       saveUsers(users);
@@ -222,7 +222,7 @@
   function saveOrders(o) { set(K.orders, o); }
   function newOrderNumber(orders) {
     var y = String(new Date().getFullYear()).slice(2);
-    return 'AM-' + y + '-' + String(orders.length + 1).padStart(4, '0');
+    return 'CM-' + y + '-' + String(orders.length + 1).padStart(4, '0');
   }
   function createOrder(payment) {
     var user = currentUser();
@@ -273,24 +273,24 @@
     if (feat.length < 4) feat = prods.slice(0, 4);
     feat = feat.slice(0, 4);
     var cats = categories().filter(function (c) { return ['bagues', 'colliers', 'parures'].indexOf(c.slug) !== -1; });
-    var heroP = productBySlug('bagues-emeraude-du-jardin') || prods[0];
+    var heroP = productBySlug('bagues-eclat-caverne') || prods[0];
 
     var h = '';
     h += '<section class="hero">' +
-      '<div class="hero-thread" aria-hidden="true"><svg preserveAspectRatio="none" viewBox="0 0 1440 760"><path d="M-20 560 C 240 520, 420 640, 760 600 S 1220 520, 1460 570" fill="none" stroke="rgba(198,162,88,.35)" stroke-width="1"/></svg></div>' +
+      '<div class="hero-thread" aria-hidden="true"><svg preserveAspectRatio="none" viewBox="0 0 1440 760"><path d="M-20 560 C 240 520, 420 640, 760 600 S 1220 520, 1460 570" fill="none" stroke="rgba(185,194,202,.35)" stroke-width="1"/></svg></div>' +
       '<div class="hero-grid">' +
         '<div class="hero-copy">' +
-          '<p class="eyebrow">Joaillerie française · petites séries</p>' +
-          '<h1><span class="l">Le geste</span><span class="l ital">avant l\'éclat.</span></h1>' +
-          '<p class="lede">Bagues, colliers et bracelets en or 18 carats, dessinés pour durer et assemblés à la main en séries numérotées.</p>' +
+          '<p class="eyebrow">Bijoux en acier inoxydable · 316L</p>' +
+          '<h1><span class="l">L\'acier</span><span class="l ital">avant l\'éclat.</span></h1>' +
+          '<p class="lede">Bagues, colliers, bracelets et boucles en acier inoxydable 316L : résistants à l\'eau, hypoallergéniques, pensés pour être portés tous les jours.</p>' +
           '<div class="hero-cta">' +
             '<a class="btn" href="#/collection">Découvrir les pièces</a>' +
-            '<a class="btn btn--ghost" href="#/atelier">Visiter l\'atelier</a>' +
+            '<a class="btn btn--ghost" href="#/atelier">Entrer dans la caverne</a>' +
           '</div>' +
           '<div class="hero-facts">' +
-            '<div><strong>Or 18 ct</strong>traçable</div>' +
-            '<div><strong>Petites séries</strong>numérotées</div>' +
-            '<div><strong>Gravure offerte</strong>sur toute pièce</div>' +
+            '<div><strong>Acier 316L</strong>inoxydable</div>' +
+            '<div><strong>316L</strong>hypoallergénique</div>' +
+            '<div><strong>Résistant à l\'eau</strong>douche, mer, sport</div>' +
           '</div>' +
         '</div>' +
         '<figure class="hero-art" style="margin:0">' +
@@ -301,15 +301,15 @@
     '</section>';
 
     h += '<section class="services"><div class="wrap"><div class="services-grid">' +
-      '<div class="service"><span class="n">01</span><div><h4>Livraison assurée</h4><p>Offer­te dès ' + money(FREE_SHIPPING_FROM) + ', expédition sous 48 h.</p></div></div>' +
-      '<div class="service"><span class="n">02</span><div><h4>Gravure offerte</h4><p>Un prénom, une date, discrètement, à l\'intérieur.</p></div></div>' +
+      '<div class="service"><span class="n">01</span><div><h4>Livraison suivie</h4><p>Offer­te dès ' + money(FREE_SHIPPING_FROM) + ', expédition sous 48 h.</p></div></div>' +
+      '<div class="service"><span class="n">02</span><div><h4>Résistant à l\'eau</h4><p>Douche, mer, sport : l\'acier reste au poignet, sans noircir.</p></div></div>' +
       '<div class="service"><span class="n">03</span><div><h4>Retours 14 jours</h4><p>Vous changez d\'avis ? On reprend, on ajuste, on rembourse.</p></div></div>' +
-      '<div class="service"><span class="n">04</span><div><h4>Écrin &amp; certificat</h4><p>Chaque pièce part dans son écrin avec son attestation.</p></div></div>' +
+      '<div class="service"><span class="n">04</span><div><h4>Écrin &amp; pochon</h4><p>Chaque pièce part dans son écrin, avec son pochon d\'entretien.</p></div></div>' +
       '</div></div></section>';
 
     h += '<section class="section"><div class="wrap">' +
       '<div class="section-head">' +
-        '<div><p class="eyebrow">Collections</p><h2 class="h-display">Trois familles, <em>une même ligne</em></h2></div>' +
+        '<div><p class="eyebrow">Collections</p><h2 class="h-display">Trois familles, <em>un même acier</em></h2></div>' +
         '<a class="link-more" href="#/collection">Toute la collection</a>' +
       '</div>' +
       '<div class="coll-grid">' + cats.map(function (c) {
@@ -322,7 +322,7 @@
 
     h += '<section class="section section--ivoire2"><div class="wrap">' +
       '<div class="section-head">' +
-        '<div><p class="eyebrow">La sélection</p><h2 class="h-display">Les pièces <em>qui tiennent la lumière</em></h2></div>' +
+        '<div><p class="eyebrow">La sélection</p><h2 class="h-display">Les pièces <em>de tous les jours</em></h2></div>' +
         '<a class="link-more" href="#/collection">Tout voir</a>' +
       '</div>' +
       '<div class="grid-pieces">' + feat.map(productCard).join('') + '</div>' +
@@ -330,24 +330,24 @@
 
     h += '<section class="section section--vert"><div class="wrap"><div class="atelier-grid">' +
       '<div>' +
-        '<p class="eyebrow">L\'atelier</p>' +
-        '<h2 class="h-display">Trois mains, <em>puis le feu</em></h2>' +
-        '<p class="lede" style="margin-top:1.2rem">Pas de production à la chaîne : chaque pièce est fondue, sertie et polie par la même personne, du croquis au dernier coup de linge.</p>' +
-        '<div style="margin-top:2rem"><a class="btn" href="#/atelier">Entrer dans l\'atelier</a></div>' +
+        '<p class="eyebrow">La caverne</p>' +
+        '<h2 class="h-display">L\'acier, <em>puis la finition</em></h2>' +
+        '<p class="lede" style="margin-top:1.2rem">Pas de production à la chaîne : quelques lignes en acier inoxydable 316L, choisies, finies et contrôlées une par une, du croquis au dernier coup de chiffon.</p>' +
+        '<div style="margin-top:2rem"><a class="btn" href="#/atelier">Entrer dans la caverne</a></div>' +
       '</div>' +
       '<div>' +
-        '<div class="atelier-item reveal"><span class="num">I</span><div><h3>Le dessin</h3><p>Un trait au crayon, une proportion. Rien ne part en fonte avant de tenir sur le papier.</p></div></div>' +
-        '<div class="atelier-item reveal"><span class="num">II</span><div><h3>Le métal</h3><p>Or 18 carats fondu en petite quantité, travaillé à la main, limé, ajusté.</p></div></div>' +
-        '<div class="atelier-item reveal" style="border-bottom:0"><span class="num">III</span><div><h3>La pierre</h3><p>Chaque diamant, chaque émeraude est choisi à la loupe, puis serti griffe par griffe.</p></div></div>' +
+        '<div class="atelier-item reveal"><span class="num">I</span><div><h3>Le dessin</h3><p>Un trait au crayon, une proportion. Une pièce ne part en finition qu\'une fois la ligne juste sur le papier.</p></div></div>' +
+        '<div class="atelier-item reveal"><span class="num">II</span><div><h3>Le métal</h3><p>Acier inoxydable 316L : brossé, satiné ou poli miroir, arêtes limées une à une.</p></div></div>' +
+        '<div class="atelier-item reveal" style="border-bottom:0"><span class="num">III</span><div><h3>La finition</h3><p>Chaque pièce est contrôlée à la lumière, fermoirs compris, puis pochée à la main.</p></div></div>' +
       '</div>' +
     '</div></div></section>';
 
     h += '<section class="section"><div class="wrap">' +
       '<p class="eyebrow" style="text-align:center">Elles &amp; ils en parlent</p>' +
       '<div class="temoignages" style="margin-top:1.8rem">' +
-        '<blockquote class="temoignage reveal" style="margin:0"><p>« La bague est encore plus fine en vrai que sur les photos. L\'écrin est magnifique. »</p><footer>Claire, Lyon — Solitaire Aube</footer></blockquote>' +
-        '<blockquote class="temoignage reveal" style="margin:0"><p>« Commande un mardi, reçue le jeudi. La gravure était exactement ce que j\'avais demandé. »</p><footer>Thomas, Nantes — Alliance Tressage</footer></blockquote>' +
-        '<blockquote class="temoignage reveal" style="margin:0"><p>« Un échange de taille en trois jours, sans un mot plus haut que l\'autre. Rare. »</p><footer>Inès, Bordeaux — Bracelet Rivière</footer></blockquote>' +
+        '<blockquote class="temoignage reveal" style="margin:0"><p>« La bague est encore plus fine en vrai que sur les photos. L\'écrin est magnifique. »</p><footer>Claire, Lyon — Bague Faille</footer></blockquote>' +
+        '<blockquote class="temoignage reveal" style="margin:0"><p>« Commande un mardi, reçue le jeudi. Le collier n\'a pas bougé d\'un cran, même sous la pluie. »</p><footer>Thomas, Nantes — Collier Veine</footer></blockquote>' +
+        '<blockquote class="temoignage reveal" style="margin:0"><p>« Le fermoir tient depuis six mois, et l\'acier n\'a pas pris une trace. »</p><footer>Inès, Bordeaux — Bracelet Grille</footer></blockquote>' +
       '</div>' +
     '</div></section>';
     return h;
@@ -429,7 +429,7 @@
               '<button type="button" class="btn btn--dark btn--block" data-act="buy-now" data-slug="' + esc(p.slug) + '">Acheter maintenant</button>' +
             '</div>'
           : '<p style="margin-top:1.2rem"><span class="status annulee">Épuisée</span> — cette pièce n\'est plus disponible.</p>') +
-          '<div class="trust-line"><span>Écrin &amp; attestation fournis</span><span>Gravure offerte</span><span>Expédition assurée 48 h</span></div>' +
+          '<div class="trust-line"><span>Écrin &amp; pochon fournis</span><span>Résistant à l\'eau</span><span>Expédition suivie 48 h</span></div>' +
         '</div>' +
       '</div>' +
     '</div></section>';
@@ -456,11 +456,11 @@
     h += '</div><aside class="summary">' +
       '<h3>Récapitulatif</h3>' +
       '<div class="sum-row"><span>Sous-total</span><span>' + money2(t.sub) + '</span></div>' +
-      '<div class="sum-row"><span>Livraison assurée</span><span>' + (t.ship === 0 ? 'Offerte' : money2(t.ship)) + '</span></div>' +
+      '<div class="sum-row"><span>Livraison suivie</span><span>' + (t.ship === 0 ? 'Offerte' : money2(t.ship)) + '</span></div>' +
       (t.ship > 0 ? '<p class="note">Livraison offerte à partir de ' + money(FREE_SHIPPING_FROM) + ' — il manque ' + money(FREE_SHIPPING_FROM - t.sub) + '.</p>' : '') +
       '<div class="sum-row total"><span>Total</span><span>' + money2(t.total) + '</span></div>' +
       '<div style="margin-top:1.3rem"><a class="btn btn--block" href="#/commande">Passer commande</a></div>' +
-      '<p class="note">Paiement par carte bancaire ou PayPal. Gravure et écrin inclus.</p>' +
+      '<p class="note">Paiement par carte bancaire ou PayPal. Écrin et pochon inclus.</p>' +
     '</aside></div></div></section>';
     return h;
   }
@@ -513,7 +513,7 @@
       lines.map(function (l) { return '<div class="sum-row"><span>' + esc(l.name) + ' × ' + l.qty + '</span><span>' + money2(l.line) + '</span></div>'; }).join('') +
       '<div class="sum-row"><span>Livraison</span><span>' + (t.ship === 0 ? 'Offerte' : money2(t.ship)) + '</span></div>' +
       '<div class="sum-row total"><span>Total</span><span>' + money2(t.total) + '</span></div>' +
-      '<p class="note">Chaque pièce part sous 48 h dans son écrin, avec son attestation.</p>' +
+      '<p class="note">Chaque pièce part sous 48 h dans son écrin, avec son pochon d\'entretien.</p>' +
     '</aside></div></div></section>';
     return h;
   }
@@ -537,7 +537,7 @@
     return '<section class="section" style="padding-top:2.8rem"><div class="wrap" style="max-width:760px">' +
       '<p class="eyebrow">Merci</p>' +
       '<h1 class="h-display">Votre commande <em>est confirmée</em></h1>' +
-      '<p class="lede" style="margin-top:1rem">Un e-mail de confirmation part vers ' + esc(o.email) + '. Votre pièce quitte l\'atelier sous 48 h.</p>' +
+      '<p class="lede" style="margin-top:1rem">Un e-mail de confirmation part vers ' + esc(o.email) + '. Votre pièce quitte la caverne sous 48 h.</p>' +
       '<div class="card-box" style="margin-top:1.8rem">' +
         '<div class="sum-row"><span>Numéro de commande</span><span><b>' + esc(o.number) + '</b></span></div>' +
         '<div class="sum-row"><span>Date</span><span>' + dateFr(o.createdAt) + '</span></div>' +
@@ -606,30 +606,30 @@
   }
 
   function viewAtelier() {
-    var img = productBySlug('bracelets-riviere') || getProducts()[0];
+    var img = productBySlug('bracelets-grille') || getProducts()[0];
     return '<section class="section section--vert" style="padding-bottom:0"><div class="wrap">' +
       '<div class="atelier-grid">' +
-        '<div><p class="eyebrow">L\'atelier</p><h1 class="h-display">Trois mains, <em>puis le feu</em></h1>' +
-        '<p class="lede" style="margin-top:1.2rem">Aillm Maison est une petite joaillerie : pas de vitrine à la chaîne, pas de collection de quatre-vingts pièces. Quelques lignes, tenues d\'un bout à l\'autre.</p>' +
-        '<p class="lede">Chaque pièce est dessinée, fondue, sertie et polie à la main. On garde le même or, les mêmes gestes, et on signe au dos.</p>' +
+        '<div><p class="eyebrow">La caverne</p><h1 class="h-display">L\'acier, <em>puis la finition</em></h1>' +
+        '<p class="lede" style="margin-top:1.2rem">La Caverne de Micka est une petite boutique de bijoux en acier inoxydable : pas de vitrine à la chaîne, pas de collection de quatre-vingts pièces. Quelques lignes, tenues d\'un bout à l\'autre.</p>' +
+        '<p class="lede">Chaque pièce est dessinée, finie et polie à la main. On garde le même acier 316L, les mêmes gestes, et on signe au dos.</p>' +
         '<p style="margin-top:1.6rem"><a class="btn" href="#/collection">Voir les pièces disponibles</a></p></div>' +
         '<figure style="margin:0; position:relative"><img src="' + esc(img.img) + '" alt="' + esc(img.name) + '" style="width:100%; aspect-ratio:4/5; object-fit:cover">' +
-        '<span style="position:absolute; inset:14px; border:1px solid rgba(198,162,88,.4); pointer-events:none"></span></figure>' +
+        '<span style="position:absolute; inset:14px; border:1px solid rgba(185,194,202,.4); pointer-events:none"></span></figure>' +
       '</div></div>' +
       '<div class="wrap" style="padding-top:var(--air); padding-bottom:var(--air)">' +
         '<div class="atelier-grid" style="align-items:start">' +
           '<div>' +
-            '<div class="atelier-item"><span class="num">I</span><div><h3>Le dessin</h3><p>Un trait au crayon, une proportion. Rien ne part en fonte avant de tenir sur le papier : une bague doit se dessiner sans être portée pour se porter sans y penser.</p></div></div>' +
-            '<div class="atelier-item"><span class="num">II</span><div><h3>Le métal</h3><p>Or 18 carats fondu en petites quantités. On travaille à la main, à la lime, à l\'échoppe — et on polit jusqu\'à ce que la lumière glisse au lieu de briller.</p></div></div>' +
-            '<div class="atelier-item"><span class="num">III</span><div><h3>La pierre</h3><p>Chaque diamant, chaque émeraude est choisi à la loupe et serti griffe par griffe. Les pièces à pierre unique sont photographiées puis numérotées : il n\'y en aura pas deux pareilles.</p></div></div>' +
+            '<div class="atelier-item"><span class="num">I</span><div><h3>Le dessin</h3><p>Un trait au crayon, une proportion. Une pièce ne part en finition qu\'une fois la ligne juste : une bague doit se dessiner sans être portée pour se porter sans y penser.</p></div></div>' +
+            '<div class="atelier-item"><span class="num">II</span><div><h3>Le métal</h3><p>Acier inoxydable 316L, travaillé à la main : brossé, satiné ou poli miroir, à la lime et à l\'échoppe — jusqu\'à ce que la lumière glisse au lieu de briller.</p></div></div>' +
+            '<div class="atelier-item"><span class="num">III</span><div><h3>La finition</h3><p>Chaque pièce est contrôlée à la lumière — fermoir, soudure, poli — puis pochée à la main. Les séries sont petites et numérotées : il n\'y en aura pas deux tout à fait pareilles.</p></div></div>' +
           '</div>' +
-          '<div class="card-box" style="background:rgba(244,238,226,.06); border-color:rgba(198,162,88,.3)">' +
-            '<h2 style="font-family:var(--display); font-size:1.5rem; margin-bottom:.8rem">Passer à l\'atelier</h2>' +
-            '<p style="color:var(--texte-clair-2); font-size:.95rem">Pour une gravure, un ajustement de taille ou une commande particulière, laissez un mot dans votre commande ou écrivez-nous : on répond dans la journée.</p>' +
+          '<div class="card-box" style="background:rgba(242,239,233,.06); border-color:rgba(185,194,202,.3)">' +
+            '<h2 style="font-family:var(--display); font-size:1.5rem; margin-bottom:.8rem">Une question ?</h2>' +
+            '<p style="color:var(--texte-clair-2); font-size:.95rem">Pour une taille, une gravure ou une commande particulière, laissez un mot dans votre commande : on répond dans la journée.</p>' +
             '<ul style="list-style:none; padding:0; margin:1.2rem 0 0; font-size:.92rem">' +
-            '<li style="padding:.45rem 0; border-bottom:1px solid rgba(198,162,88,.2)">Gravure intérieure offerte — 3 à 5 caractères</li>' +
-            '<li style="padding:.45rem 0; border-bottom:1px solid rgba(198,162,88,.2)">Mise à la taille offerte sous 30 jours</li>' +
-            '<li style="padding:.45rem 0">Livraison assurée et suivie, expédition sous 48 h</li></ul>' +
+            '<li style="padding:.45rem 0; border-bottom:1px solid rgba(185,194,202,.2)">Écrin et pochon d\'entretien inclus</li>' +
+            '<li style="padding:.45rem 0; border-bottom:1px solid rgba(185,194,202,.2)">Retours gratuits sous 14 jours</li>' +
+            '<li style="padding:.45rem 0">Livraison suivie et assurée, expédition sous 48 h</li></ul>' +
           '</div>' +
         '</div>' +
       '</div></section>';
@@ -639,15 +639,15 @@
     return '<section class="section"><div class="wrap infos" style="max-width:820px">' +
       '<p class="eyebrow">Informations</p><h1 class="h-display" style="margin-bottom:1.8rem">Livraison, entretien <em>&amp; mentions</em></h1>' +
       '<h2>Livraison &amp; retours</h2>' +
-      '<p>Chaque commande part sous 48 h ouvrées dans son écrin, accompagnée de son attestation. La livraison est assurée et suivie en France métropolitaine : ' + money2(SHIPPING_FLAT) + ', offerte à partir de ' + money(FREE_SHIPPING_FROM) + '. Vous disposez de 14 jours pour changer d\'avis : la pièce repart à nos frais sur simple demande depuis votre compte.</p>' +
+      '<p>Chaque commande part sous 48 h ouvrées dans son écrin, accompagnée de son pochon d\'entretien. La livraison est assurée et suivie en France métropolitaine : ' + money2(SHIPPING_FLAT) + ', offerte à partir de ' + money(FREE_SHIPPING_FROM) + '. Vous disposez de 14 jours pour changer d\'avis : la pièce repart à nos frais sur simple demande depuis votre compte.</p>' +
       '<h2>Entretien</h2>' +
-      '<ul><li>Rangez chaque pièce dans son écrin ou un sachet, à l\'abri de l\'humidité.</li>' +
-      '<li>Retirez bagues et bracelets pour vous laver les mains, vous baigner ou faire du sport.</li>' +
-      '<li>Un chiffon doux non pelucheux suffit ; jamais de produit ni d\'ultrason sur les perles.</li></ul>' +
+      '<ul><li>L\'acier inoxydable ne craint ni l\'eau ni le sport : douche, mer, piscine, on le garde.</li>' +
+      '<li>Après la mer ou le chlore, rincez à l\'eau claire et séchez avec un chiffon doux.</li>' +
+      '<li>Évitez les produits abrasifs et les éponges métalliques ; un chiffon doux suffit à rendre l\'éclat.</li><li>L\'acier 316L est hypoallergénique ; comme tout inoxydable, il contient du nickel lié dans l\'alliage, qui ne migre pas au contact de la peau.</li></ul>' +
       '<h2>Paiement</h2>' +
       '<p>Les paiements sont acceptés par carte bancaire (Visa, Mastercard, CB) ou par PayPal. Sur cette démonstration, le paiement est <strong>simulé</strong> : aucune somme n\'est débitée et aucune donnée bancaire n\'est transmise.</p>' +
       '<h2>Mentions</h2>' +
-      '<p>Aillm Maison — Joaillerie (EI). Site de démonstration technique : les comptes clients, les commandes, le catalogue et le contenu du panier sont stockés dans le navigateur de chaque visiteur et ne sont pas partagés entre appareils. Pour une boutique en production, prévoir un hébergement avec base de données, un prestataire de paiement (Stripe ou PayPal Business) et les conditions générales de vente.</p>' +
+      '<p>La Caverne de Micka — bijoux en acier inoxydable (éditée par Aillm Maison, EI). Site de démonstration technique : les comptes clients, les commandes, le catalogue et le contenu du panier sont stockés dans le navigateur de chaque visiteur et ne sont pas partagés entre appareils. Pour une boutique en production, prévoir un hébergement avec base de données, un prestataire de paiement (Stripe ou PayPal Business) et les conditions générales de vente.</p>' +
     '</div></section>';
   }
 
@@ -666,7 +666,7 @@
     var tab = state.adminTab;
     var prods = getProducts(), orders = getOrders(), users = getUsers();
     var h = '<section class="section" style="padding-top:2.2rem"><div class="wrap">' +
-      '<p class="eyebrow">Administration</p><h1 class="h-display" style="margin-bottom:.4rem">La <em>maison</em></h1>' +
+      '<p class="eyebrow">Administration</p><h1 class="h-display" style="margin-bottom:.4rem">La <em>caverne</em></h1>' +
       '<p class="hint" style="margin-bottom:1.6rem">Démonstration : vos modifications sont enregistrées dans ce navigateur (localStorage).</p>' +
       '<div class="tabs" role="tablist">' +
         '<button class="tab' + (tab === 'bijoux' ? ' on' : '') + '" data-act="admin-tab" data-tab="bijoux">Bijoux <span class="n">' + prods.length + '</span></button>' +
@@ -746,7 +746,7 @@
         '<div class="field"><label for="pfCat">Catégorie</label><select id="pfCat">' + cats + '</select></div></div>' +
         '<div class="f-row"><div class="field"><label for="pfPrice">Prix (€)</label><input id="pfPrice" type="number" min="0" step="1" required value="' + esc(p.price) + '"></div>' +
         '<div class="field"><label for="pfStock">Stock</label><input id="pfStock" type="number" min="0" step="1" value="' + esc(p.stock) + '"></div></div>' +
-        '<div class="field"><label for="pfMat">Matière &amp; pierres</label><input id="pfMat" value="' + esc(p.material) + '" placeholder="Or jaune 18 ct · perle de culture"></div>' +
+        '<div class="field"><label for="pfMat">Matière &amp; pierres</label><input id="pfMat" value="' + esc(p.material) + '" placeholder="Acier inoxydable 316L · finition polie"></div>' +
         '<div class="field"><label for="pfDesc">Description</label><textarea id="pfDesc" rows="4">' + esc(p.description) + '</textarea></div>' +
         '<div class="field"><label for="pfDetails">Détails techniques (un par ligne)</label><textarea id="pfDetails" rows="4">' + esc((p.details || []).join('\n')) + '</textarea></div>' +
         '<div class="f-row"><div class="field"><label for="pfBadge">Badge (facultatif)</label><input id="pfBadge" value="' + esc(p.badge || '') + '" placeholder="Nouveauté, Pièce unique…"></div>' +
@@ -1044,7 +1044,7 @@
     else if (act === 'order-status') { /* géré par change */ }
     else if (act === 'cat-download') {
       var blob = new Blob([document.getElementById('catJson').value], { type: 'application/json' });
-      var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'catalogue-aillm-maison.json'; a.click();
+      var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'catalogue-caverne-micka.json'; a.click();
       setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
     }
     else if (act === 'cat-import') {

@@ -1,7 +1,7 @@
-# Aillm Maison — Joaillerie (boutique en ligne — démonstration)
+# La Caverne de Micka — bijoux en acier inoxydable (boutique en ligne — démonstration)
 
-Site e-commerce vitrine pour une maison de joaillerie : catalogue, panier, comptes clients,
-espace administrateur et **module de paiement simulé** (carte bancaire / PayPal).
+Site e-commerce vitrine d'une boutique de bijoux en acier inoxydable 316L : catalogue, panier,
+comptes clients, espace administrateur et **module de paiement simulé** (carte bancaire / PayPal).
 
 **Site en ligne :** https://ai-llm-maison.github.io/bijoux/
 
@@ -11,8 +11,12 @@ espace administrateur et **module de paiement simulé** (carte bancaire / PayPal
 
 ## Ce que le site sait faire
 
-- **Boutique** : accueil éditorial, collection filtrable (catégories, recherche, tri prix), fiche produit,
-  panier (livraison offerte dès 490 €), commande avec adresse de livraison.
+- **Boutique** : accueil éditorial (nuit d'ardoise, acier poli, ivoire), collection filtrable
+  (catégories, recherche, tri prix), fiche produit, panier (livraison 4,90 €, offerte dès 59 €),
+  commande avec adresse de livraison.
+- **Catalogue** : 10 pièces en acier inoxydable 316L — bagues (Roc, Faille, Éclat de Caverne),
+  colliers (Veine, Stalactite), boucles (Écho, Goutte Froide), bracelets (Grille, Chaînon),
+  parure (Duo).
 - **Comptes clients** : inscription, connexion, mot de passe changé depuis « Mon compte »,
   historique des commandes et leur statut. Mots de passe stockés hachés (SHA-256 + sel) côté navigateur.
 - **Administration** (`#/admin`, réservé au rôle administrateur) :
@@ -29,8 +33,8 @@ espace administrateur et **module de paiement simulé** (carte bancaire / PayPal
 
 | | |
 |---|---|
-| Adresse | `admin@aillm-maison.fr` |
-| Mot de passe | `Aillm-Maison-2026` |
+| Adresse | `admin@caverne-micka.fr` |
+| Mot de passe | `Caverne-Micka-2026` |
 
 À changer depuis **Compte → Changer mon mot de passe** (démonstration : le mot de passe est le
 compte admin par défaut d'un site de démo public, ne réutilisez pas un mot de passe réel).
@@ -51,11 +55,11 @@ python3 tools/test_e2e.py
 
 ```
 index.html          page unique (routeur par ancre : #/collection, #/piece/<slug>, #/compte, #/admin…)
-css/app.css         feuille de style (palette vert de nuit / or / ivoire, responsive)
-js/catalog.js       catalogue de démonstration (10 pièces, 5 catégories)
+css/app.css         feuille de style (palette ardoise / acier / ivoire, responsive)
+js/catalog.js       catalogue de démonstration (10 pièces en acier inoxydable, 5 catégories)
 js/app.js           application : routes, comptes, panier, commandes, admin, paiement simulé
 images/*.jpg        visuels produits générés (JuggernautXL / Stable Diffusion XL, locaux)
-tools/              scripts de génération d'images, serveur local et test E2E (hors site publié)
+tools/              scripts de génération d'images, serveur local, test E2E et déploiement (hors site publié)
 ```
 
 ## Passer en production (vraie boutique)
@@ -70,5 +74,5 @@ tools/              scripts de génération d'images, serveur local et test E2E 
 
 ## Licence / crédits
 
-Contenu (textes, photos, code) : Aillm Maison — démonstration. Visuels produits générés localement,
-sans banque d'images.
+Contenu (textes, photos, code) : La Caverne de Micka — démonstration, éditée par Aillm Maison (EI).
+Visuels produits générés localement, sans banque d'images.

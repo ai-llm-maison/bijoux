@@ -1,113 +1,113 @@
-/* Catalogue de démonstration — Aillm Maison, joaillerie.
+/* Catalogue de démonstration — La Caverne de Micka, bijoux en acier inoxydable.
    Modifiable depuis l'espace Administration (enregistré dans le navigateur). */
 window.BIJOUX = {
   categories: [
-    { slug: "bagues",     name: "Bagues",           img: "images/bagues-solitaire-aube.jpg",  desc: "Solitaire, alliance, pierre de couleur : la bague comme signature." },
-    { slug: "colliers",   name: "Colliers",          img: "images/colliers-goutte-dor.jpg",    desc: "Une chaîne fine, un pendentif qui capte la lumière." },
-    { slug: "boucles",    name: "Boucles d'oreilles", img: "images/boucles-eclipse.jpg",       desc: "Du clou discret à la pendante qui accompagne le mouvement." },
-    { slug: "bracelets",  name: "Bracelets",         img: "images/bracelets-riviere.jpg",      desc: "Maille d'or ou perles : au poignet, une ligne tenue." },
-    { slug: "parures",    name: "Parures",           img: "images/parures-eclat.jpg",          desc: "Deux pièces qui se répondent, pensées ensemble." }
+    { slug: "bagues",     name: "Bagues",           img: "images/bagues-roc.jpg",             desc: "Acier 316L, poli ou brossé : la bague qu'on ne quitte plus." },
+    { slug: "colliers",   name: "Colliers",          img: "images/colliers-veine.jpg",         desc: "Chaînes et pendentifs en acier : discrets le jour, présents le soir." },
+    { slug: "boucles",    name: "Boucles d'oreilles", img: "images/boucles-echo.jpg",          desc: "Créoles et pendantes légères, en acier inoxydable." },
+    { slug: "bracelets",  name: "Bracelets",         img: "images/bracelets-grille.jpg",       desc: "Maille, chaîne ou jonc : au poignet, une ligne d'acier." },
+    { slug: "parures",    name: "Parures",           img: "images/parures-duo.jpg",            desc: "Deux pièces assorties, pensées pour aller ensemble." }
   ],
   products: [
     {
-      slug: "bagues-solitaire-aube",
-      name: "Aube",
+      slug: "bagues-roc",
+      name: "Roc",
       category: "bagues",
-      price: 1290,
-      material: "Or blanc 18 ct · diamant 0,50 ct",
-      description: "Un diamant rond, taille brillant, posé sur une griffe fine en or blanc. Le solitaire « Aube » est pensé comme un point de lumière : discret de face, éclatant dès qu'on tourne la main.",
-      details: ["Or blanc 18 carats, poli miroir", "Diamant rond 0,50 ct, couleur H, pureté SI", "Monture à quatre griffes, anneau 1,8 mm", "Livré dans un écrin en cuir et son certificat"],
-      stock: 4, badge: "Signature", img: "images/bagues-solitaire-aube.jpg", featured: true
+      price: 39,
+      material: "Acier inoxydable 316L · finition brossée",
+      description: "Un large anneau d'acier brossé, au profil bombé, comme un galet usé par l'eau. Il ne craint ni l'eau ni le sport et garde sa teinte grise, année après année.",
+      details: ["Acier inoxydable 316L, finition brossée", "Largeur 6 mm, profil bombé", "Hypoallergénique — convient aux peaux sensibles", "Résistant à l'eau : douche, mer, sport"],
+      stock: 14, badge: "Signature", img: "images/bagues-roc.jpg", featured: true
     },
     {
-      slug: "bagues-alliance-tressage",
-      name: "Tressage",
+      slug: "bagues-faille",
+      name: "Faille",
       category: "bagues",
-      price: 490,
-      material: "Or rose 18 ct · gravure torsadée",
-      description: "Deux fils d'or rose s'enroulent l'un autour de l'autre : l'alliance « Tressage » raconte un lien qui tient. Le motif torsadé est gravé à la main, jamais tout à fait identique.",
-      details: ["Or rose 18 carats", "Anneau largeur 2,6 mm, épaisseur 1,7 mm", "Gravure torsadée à la main", "Gravure d'un prénom ou d'une date offerte"],
-      stock: 9, badge: "", img: "images/bagues-alliance-tressage.jpg", featured: false
+      price: 29,
+      material: "Acier inoxydable 316L · finition polie",
+      description: "Plusieurs fins anneaux d'acier poli, côte à côte, comme une faille dans la roche. Assez discrète pour être portée tous les jours, seule ou empilée.",
+      details: ["Acier inoxydable 316L, poli miroir", "Anneaux multiples, largeur totale 5 mm", "Légère : 3 g environ", "Ne noircit pas, ne vert-de-grise pas"],
+      stock: 22, badge: "", img: "images/bagues-faille.jpg", featured: false
     },
     {
-      slug: "colliers-goutte-dor",
-      name: "Goutte d'Or",
+      slug: "bagues-eclat-caverne",
+      name: "Éclat de Caverne",
+      category: "bagues",
+      price: 49,
+      material: "Acier inoxydable 316L · zirconium",
+      description: "Un zirconium rond, taillé en brillant, serti sur quatre griffes d'acier poli. L'éclat d'un solitaire, la solidité de l'acier : la pièce signature de la caverne.",
+      details: ["Acier inoxydable 316L, poli miroir", "Zirconium taille brillant, 6 mm", "Monture à quatre griffes", "Résistant à l'eau, hypoallergénique"],
+      stock: 9, badge: "Signature", img: "images/bagues-eclat-caverne.jpg", featured: true
+    },
+    {
+      slug: "colliers-veine",
+      name: "Veine",
       category: "colliers",
-      price: 890,
-      material: "Or jaune 18 ct · citrine taille poire",
-      description: "Une citrine taille poire, couleur miel profond, retenue par une goutte d'or jaune. La chaîne est fine à dessein : le regard va droit à la pierre.",
-      details: ["Or jaune 18 carats", "Citrine naturelle taille poire, 8 × 11 mm", "Chaîne 42 cm, réglable à 40 cm", "Fermoir mousqueton"],
-      stock: 6, badge: "", img: "images/colliers-goutte-dor.jpg", featured: true
+      price: 45,
+      material: "Acier inoxydable 316L · maille jaseron",
+      description: "Une chaîne jaseron d'acier poli, comme une veine de métal clair. Elle se porte seule ou avec un pendentif, au quotidien, sans jamais se ternir.",
+      details: ["Acier inoxydable 316L, maille jaseron", "Longueur 55 cm, largeur 5 mm", "Fermoir mousqueton renforcé", "Résistant à l'eau et à la transpiration"],
+      stock: 17, badge: "", img: "images/colliers-veine.jpg", featured: true
     },
     {
-      slug: "colliers-perle-du-soir",
-      name: "Perle du Soir",
+      slug: "colliers-stalactite",
+      name: "Stalactite",
       category: "colliers",
-      price: 690,
-      material: "Or jaune 18 ct · perle de culture 10 mm",
-      description: "Une perle blanche de 10 mm, brillance orient, suspendue à une maille d'or jaune. Un bijou de soirée qui supporte aussi la lumière du jour.",
-      details: ["Or jaune 18 carats", "Perle de culture d'eau douce, 10 mm, nacre épaisse", "Chaîne 45 cm, maille forçat fine", "Chaque perle est unique : légères variations d'orient"],
-      stock: 7, badge: "", img: "images/colliers-perle-du-soir.jpg", featured: false
+      price: 35,
+      material: "Acier inoxydable 316L · pendentif goutte",
+      description: "Une goutte d'acier poli, comme une stalactite prise dans la lumière, au bout d'une chaîne fine. Elle capte les regards sans peser sur le cou.",
+      details: ["Acier inoxydable 316L", "Pendentif goutte 14 × 8 mm, poli miroir", "Chaîne 45 cm, réglable à 50 cm", "Hypoallergénique"],
+      stock: 12, badge: "", img: "images/colliers-stalactite.jpg", featured: false
     },
     {
-      slug: "boucles-eclipse",
-      name: "Éclipse",
+      slug: "boucles-echo",
+      name: "Écho",
       category: "boucles",
-      price: 760,
-      material: "Or blanc 18 ct · diamants",
-      description: "Deux croissants de diamants sur or blanc, comme le dernier croissant de lune avant l'aube. Légères, elles suivent le mouvement de la tête sans tirer le lobe.",
-      details: ["Or blanc 18 carats", "6 diamants ronds 0,015 ct chacun par boucle", "Hauteur 22 mm, crochet sécurisé", "Poids total par paire : 2,3 g"],
-      stock: 5, badge: "", img: "images/boucles-eclipse.jpg", featured: false
+      price: 25,
+      material: "Acier inoxydable 316L · créoles plates",
+      description: "Des créoles plates en acier poli, légères comme deux échos. Elles se glissent sous les cheveux et suivent le mouvement sans tirer le lobe.",
+      details: ["Acier inoxydable 316L, finition polie", "Diamètre 24 mm, épaisseur 4 mm", "Fermoir à charnière", "Vendues par paire — hypoallergéniques"],
+      stock: 20, badge: "", img: "images/boucles-echo.jpg", featured: false
     },
     {
-      slug: "boucles-creoles-ondine",
-      name: "Ondine",
+      slug: "boucles-goutte-froide",
+      name: "Goutte Froide",
       category: "boucles",
-      price: 380,
-      material: "Or jaune 18 ct · créoles torsadées",
-      description: "Des créoles en or jaune, le corps torsadé comme un fil de cordage. Assez fines pour être portées tous les jours, assez présentes pour être vues.",
-      details: ["Or jaune 18 carats", "Diamètre 24 mm, épaisseur 2,2 mm", "Fermoir à clipaud", "Poids par paire : 2,8 g"],
-      stock: 12, badge: "", img: "images/boucles-creoles-ondine.jpg", featured: false
+      price: 29,
+      material: "Acier inoxydable 316L · pendantes",
+      description: "Deux gouttes d'acier poli suspendues à un crochet fin : elles tombent juste sous le lobe et accrochent la lumière d'un éclat net, presque glacial.",
+      details: ["Acier inoxydable 316L, poli miroir", "Hauteur 28 mm, goutte 16 mm", "Crochet sécurisé", "Poids par paire : 3,2 g"],
+      stock: 11, badge: "Nouveauté", img: "images/boucles-goutte-froide.jpg", featured: false
     },
     {
-      slug: "bracelets-riviere",
-      name: "Rivière",
+      slug: "bracelets-grille",
+      name: "Grille",
       category: "bracelets",
-      price: 1150,
-      material: "Or jaune 18 ct · maille cheval",
-      description: "Une rivière de maille souple en or jaune, fermée par un fermoir cliquet lisse. Elle tombe sur le poignet comme un ruban et se porte seule ou empilée.",
-      details: ["Or jaune 18 carats", "Longueur 18 cm, largeur 4,5 mm", "Fermoir cliquet double sécurité", "Poids : 6,9 g"],
-      stock: 3, badge: "", img: "images/bracelets-riviere.jpg", featured: true
+      price: 35,
+      material: "Acier inoxydable 316L · maille milanaise",
+      description: "Un bracelet en maille milanaise, souple comme un ruban d'acier. Il épouse le poignet, se porte sous une manche ou à découvert, et ne se ternit jamais.",
+      details: ["Acier inoxydable 316L, maille milanaise", "Longueur 19 cm, largeur 6 mm", "Fermoir magnétique avec sécurité", "Résistant à l'eau"],
+      stock: 16, badge: "", img: "images/bracelets-grille.jpg", featured: true
     },
     {
-      slug: "bracelets-perle-et-or",
-      name: "Perle & Or",
+      slug: "bracelets-chainon",
+      name: "Chaînon",
       category: "bracelets",
-      price: 320,
-      material: "Perles de culture 4 mm · fermoir or jaune 18 ct",
-      description: "Rang de petites perles de culture montées sur fil tressé, fermées par un fermoir rond en or jaune. Le bracelet qu'on garde au poignet toute l'année.",
-      details: ["Perles de culture 4 mm", "Fermoir rond en or jaune 18 carats", "Longueur 17 cm", "Fil tressé haute résistance, montage à la main"],
-      stock: 14, badge: "", img: "images/bracelets-perle-et-or.jpg", featured: false
+      price: 32,
+      material: "Acier inoxydable 316L · maille curb brossée",
+      description: "Une chaîne à gros maillons brossés, fermée par un mousqueton d'acier. Un bracelet solide, pour homme ou femme, au point de ne plus y penser.",
+      details: ["Acier inoxydable 316L, finition brossée", "Longueur 20 cm, largeur 8 mm", "Fermoir mousqueton", "Résistant à l'eau, hypoallergénique"],
+      stock: 13, badge: "", img: "images/bracelets-chainon.jpg", featured: false
     },
     {
-      slug: "bagues-emeraude-du-jardin",
-      name: "Émeraude du Jardin",
-      category: "bagues",
-      price: 2450,
-      material: "Or jaune 18 ct · émeraude 1,2 ct · diamants",
-      description: "Une émeraude verte profonde, taillée en rectangle à pans coupés, ceinte de dix-huit petits diamants. Une pièce unique : la pierre est sélectionnée à la main, il n'y en aura pas deux pareilles.",
-      details: ["Or jaune 18 carats", "Émeraude naturelle, taille émeraude, 1,2 ct", "18 diamants ronds de 0,01 ct en couronne", "Pièce unique — certificat gemmologique fourni"],
-      stock: 1, badge: "Pièce unique", img: "images/bagues-emeraude-du-jardin.jpg", featured: true
-    },
-    {
-      slug: "parures-eclat",
-      name: "Éclat",
+      slug: "parures-duo",
+      name: "Duo",
       category: "parures",
-      price: 1890,
-      material: "Or jaune 18 ct · diamants",
-      description: "Le collier Éclat — sept diamants ronds posés à distance égale sur une maille d'or — accompagné de ses puces assorties dans le même écrin. Une lumière discrète, portée au quotidien.",
-      details: ["Or jaune 18 carats", "Collier 42 cm : 7 diamants ronds 0,02 ct", "Puces : diamants 0,05 ct chacun", "Poids total : 4,1 g"],
-      stock: 4, badge: "Nouveauté", img: "images/parures-eclat.jpg", featured: false
+      price: 59,
+      material: "Acier inoxydable 316L · collier et boucles",
+      description: "Un collier à pendentif rond et ses boucles assorties, en acier poli : une puce et deux pendantes fines, pour un ensemble cohérent du matin au soir.",
+      details: ["Acier inoxydable 316L, poli miroir", "Collier 45 cm à pendentif rond", "Boucles : une puce et une paire de pendantes", "Écrin et pochon inclus"],
+      stock: 7, badge: "Coffret", img: "images/parures-duo.jpg", featured: false
     }
   ]
 };
